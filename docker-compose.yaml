@@ -1,0 +1,32 @@
+version: "3.8"
+
+x-common-env: &common_env
+  env_file:
+    - .env
+
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
+  environment:
+    HOME: /tmp
+    NPM_CONFIG_CACHE: /tmp/.npm
+
+x-common-mounts: &common_mounts
+  working_dir: /workspace
+  volumes:
+    # Project source → /workspace
+    - ./:/workspace
+
+    # Cache node_modules on host
+    - ${NODE_MOD_CACHE_DEV}:/workspace/node_modules
+
+    # Host path for bundled SSH configs → /opt/resources/ssh_bundles inside container
+    - ${SSH_BUNDLE_ROOT:-./ssh_bundles}:/opt/resources/ssh_bundles
+
+services:
+  node-runner:
+    image: node:lts
+    user: "${APP_UID}:${APP_GID}"
+    # Merge in common env + mounts
+    <<: [*common_env, *common_mounts]
+    # use default node entrypoint; we’ll override the command from CLI
