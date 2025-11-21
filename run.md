@@ -13,3 +13,4 @@ docker compose run --rm node-runner bash -lc "npm run start"
 
 # Bundle SSH config (writes to ${SSH_BUNDLE_ROOT:-./ssh_bundles})
 docker compose run --rm node-runner bash -lc "npm run start /opt/resources/ssh_bundles/test_bundle <key_ref>"
+docker compose run --rm node-runner bash -lc "npm run start bundle /opt/resources/ssh_bundles/data_acquisition mmb_google_deb"
